@@ -1,0 +1,39 @@
+name: Mirror theguitardougreport.com
+# seattlesinner.com is a duplicate of theguitardougreport.com. Every 15 minutes this
+# copies the whole site from douggarceau/seattlesinner, byte for byte, and commits it
+# here so GitHub Pages republishes it. Only CNAME differs (this repo's own domain).
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/mirror.yml]
+permissions:
+  contents: write
+concurrency:
+  group: mirror
+  cancel-in-progress: false
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the main site
+        run: git clone -q --depth 1 https://github.com/douggarceau/seattlesinner.git "$RUNNER_TEMP/src"
+      - name: Copy it here (keep this repo's git, workflow, domain and notes)
+        run: |
+          rsync -a --delete \
+            --exclude=/.git --exclude=/.github --exclude=/CNAME \
+            --exclude=/README.md --exclude=/CLAUDE.md \
+            "$RUNNER_TEMP/src/" ./
+          echo seattlesinner.com > CNAME
+      - name: Commit if anything changed
+        run: |
+          git add -A
+          if git diff --cached --quiet; then echo "Already up to date"; exit 0; fi
+          src=$(git -C "$RUNNER_TEMP/src" rev-parse --short HEAD)
+          git -c user.name="The Guitar Doug Report" -c user.email="actions@users.noreply.github.com" \
+            commit -q -m "Mirror theguitardougreport.com ($src)"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          exit 1

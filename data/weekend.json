@@ -1,0 +1,112 @@
+{
+ "note": "Headliner notes for the This Weekend section. One entry per date and venue (venue name exactly as in the Club News Sources list). Facts and quotes only from real sources, linked in sources.",
+ "notes": [
+  {
+   "date": "2026-12-04",
+   "venue": "El Corazón",
+   "blurb": "Gibby Haynes, the Butthole Surfers frontman, brings Mania, his solo run through the band's songs. No reunion, per Live for Live Music: just Gibby, a big movie screen, a light show and live electronic noise. The band put out After the Astronaut this June on Sunset Blvd. Records. Gibby told SPIN in July: \"It's not a genre. It's an attitude.\" Seattle dance-punk trio Zookraught opens.",
+   "sources": [
+    {
+     "outlet": "El Corazón",
+     "url": "https://www.elcorazonseattle.com/shows/gibby-haynes-butthole-surfers-mania-04-dec"
+    },
+    {
+     "outlet": "SPIN",
+     "url": "https://www.spinmagazine.com/2026/07/butthole-surfers-remember-when-their-name-was-shocking/"
+    },
+    {
+     "outlet": "Live for Live Music",
+     "url": "https://liveforlivemusic.com/news/butthole-surfers-no-reunion-tour-gibby-haynes-solo/"
+    },
+    {
+     "outlet": "Blabbermouth",
+     "url": "https://blabbermouth.net/news/butthole-surfers-release-music-video-for-imbuya-from-upcoming-album-after-the-astronaut"
+    }
+   ],
+   "links": {}
+  },
+  {
+   "date": "2026-12-05",
+   "venue": "El Corazón",
+   "blurb": "Guilt Trip are a five-piece metallic hardcore wrecking crew out of Manchester, England, welding old-school hardcore to thrash and heavy metal. Now on Roadrunner, they put out their third record, Armour of Angels, on June 5, self-produced, with P.O.D.'s Sonny Sandoval guesting on \"Resurrected.\" Kerrang gave it four out of five for its \"huge chugging riffs, smouldering solos where appropriate, squealing harmonics.\" This is the second leg of their North America headline run, with Louisville death-metal bruisers Gates to Hell, Indianapolis deathcore crew Mauled and Tacoma's Wicked Game along for the beating. Singer Jay Valentine: \"Guilt Trip are thrilled to touch down on U.S. soil for the second leg of our North America and Canada headline run.\"",
+   "sources": [
+    {
+     "outlet": "El Corazón",
+     "url": "https://www.elcorazonseattle.com/shows/mammoth-nw-presents-guilt-trip-05-dec"
+    },
+    {
+     "outlet": "Knotfest",
+     "url": "https://knotfest.com/blogs/news/guilt-trip-to-trek-north-america-with-gates-to-hell-and-mauled"
+    },
+    {
+     "outlet": "Knotfest",
+     "url": "https://knotfest.com/blogs/news/guilt-trip-announce-new-studio-album-armour-of-angels"
+    },
+    {
+     "outlet": "Kerrang",
+     "url": "https://www.kerrang.com/album-review-guilt-trip-armour-of-angels"
+    }
+   ],
+   "links": {
+    "Guilt Trip": "https://www.guilttripmhc.com",
+    "Mauled": "https://mauleddc.com"
+   }
+  },
+  {
+   "date": "2026-12-04",
+   "venue": "Slim's Last Chance",
+   "blurb": "The Heels are a Seattle punk band with the guitars cranked and the eyeliner on: Paula Spas and Shelly White on guitars and vocals, Mikhel Boldyn on bass, Dylan Purchase on drums. Their own pitch: \"sincere and sassy verses that meet up with cheerleader choruses in a haze of smoke, glitter sweat, and no-nonsense rock.\" Seattle goth and dark-wave crew Hex City, fresh off their new single \"Delivered,\" and Donner Party of One open.",
+   "sources": [
+    {
+     "outlet": "The Heels on Bandcamp",
+     "url": "https://the-heels.bandcamp.com/"
+    },
+    {
+     "outlet": "Hex City on Bandcamp",
+     "url": "https://hexcity.bandcamp.com/album/delivered"
+    },
+    {
+     "outlet": "do206",
+     "url": "https://do206.com/venues/slims-last-chance-saloon"
+    }
+   ],
+   "links": {
+    "The Heels": "https://the-heels.bandcamp.com/",
+    "Hex City": "https://hexcity.bandcamp.com/",
+    "Donner Party of One": "https://donnerpartyofone.bandcamp.com/"
+   }
+  },
+  {
+   "date": "2026-12-04",
+   "venue": "Central Saloon",
+   "blurb": "The ASPJ holiday rock and roll benefit is back: more than 150 Seattle musicians over two nights, with all the money going to Northwest Harvest and PAWS, per the Central. Friday's lineup sheet runs 40 songs deep, from Alice in Chains' \"Down in a Hole\" and Soundgarden's \"Birth Ritual\" to Rush's \"Tom Sawyer\" and Accept's \"Balls to the Wall.\" Twenty-five bucks, door only, 21 and over, no guest list.",
+   "sources": [
+    {
+     "outlet": "Central Saloon",
+     "url": "https://centralsaloon.com/events/23rd-annual-aspj/"
+    },
+    {
+     "outlet": "ASPJ",
+     "url": "https://allstarpj.com/lineup"
+    }
+   ],
+   "links": {}
+  },
+  {
+   "date": "2026-12-05",
+   "venue": "Central Saloon",
+   "blurb": "Night two of the ASPJ benefit gets nastier: Black Flag's \"I Don't Care,\" The Damned's \"Neat Neat Neat,\" Social Distortion, Jawbreaker, Mad Season's \"River of Deceit\" and a Hatebreed into \"Break Stuff\" pileup, 39 songs in all. Every dollar goes to Northwest Harvest and PAWS. Twenty-five bucks at the door, 21 and over.",
+   "sources": [
+    {
+     "outlet": "Central Saloon",
+     "url": "https://centralsaloon.com/events/23rd-annual-aspj-2/"
+    },
+    {
+     "outlet": "ASPJ",
+     "url": "https://allstarpj.com/lineup"
+    }
+   ],
+   "links": {}
+  }
+ ]
+}
