@@ -3,6 +3,7 @@
  'use strict';
  const edition=document.currentScript.dataset.edition;
  const city=['scream','rambler','hurricane','jamestown','guitardoug','ghost'].includes(edition);
+ const musicCity=['scream','rambler','guitardoug'].includes(edition);
  const root=document.documentElement, $=s=>document.querySelector(s), by=id=>document.getElementById(id);
  const base='https://douggarceau.com', newsroom=base+'/enclave/', pediatric='https://douggarceau.github.io/irtc-site/';
  const asset=edition==='enclave'?'':base;
@@ -18,7 +19,7 @@
   ['quartzsite','Quartzsite, Arizona',base+'/quartzsite/',''],
   ['future','Future Watch',base+'/future-watch/','Technology'],
   ['ghost','Ghost Wealth Systems',base+'/ghost/','Markets'] 
- ];
+ ].filter(([id])=>!musicCity||['scream','rambler','guitardoug'].includes(id));
  const element=(tag,cls,text)=>{const el=document.createElement(tag);el.className=cls;if(text)el.textContent=text;return el};
  root.dataset.edition=edition;
  function tile([id,title,url,label],compact=false){
@@ -106,11 +107,10 @@
   document.addEventListener('keydown',e=>{if(!list.hidden&&e.key==='Escape'){show(false);b.focus()}});
  }
  function installCity(){
-  const music=edition==='guitardoug';
-  const mobile=music?null:phone(),panels=music?[0,1].map(()=>element('div','np-set np-rail')):[stack(0),stack(1)];
+  const mobile=phone(),panels=[stack(0),stack(1)];
+  panels.forEach(decorate);
   let book;
-  if(!music){
-   panels.forEach(decorate);
+  if(!musicCity){
    book=element('a','np-book');book.href=base+'/blizzard1978/';book.target='_blank';book.rel='noopener noreferrer';
    const cover=new Image();cover.src=base+'/blizzard-anniversary-cover.webp';cover.alt='';cover.loading='lazy';cover.onerror=()=>cover.remove();
    book.append(cover,element('span','','The Blizzard of ’78'));
@@ -128,12 +128,12 @@
     if(edition==='guitardoug'){
      const wk=by('thisWknd'),slot=by('coverSlot');if(slot&&wk&&wk.previousElementSibling!==slot)slot.after(wk);
     }
-    if(mobile && mobile.previousElementSibling!==h)h.after(mobile);
-   }else if(mobile?.isConnected)mobile.remove();
+    if(mobile.previousElementSibling!==h)h.after(mobile);
+   }else if(mobile.isConnected)mobile.remove();
    if(!box)return;
    const sides=[box.querySelector('.c.l'),box.querySelector('.c.r')];
    if(sides.some(x=>!x))return;
-   box.setAttribute('aria-label',music?'Seattle music':'Other publications and local information');
+   box.setAttribute('aria-label','Other publications and local information');
    if(!box.offsetWidth){m.style.removeProperty('--rail-min');return}
    let required=0;
    for(const [i,c] of sides.entries()){
@@ -141,8 +141,7 @@
     const decoration=group.querySelector('.np-christmas');
     if(decoration)decoration.style.display=front?'block':'none';
     if(c.firstElementChild!==group)c.prepend(group);
-    if(music){c.classList.remove("np-events");required=Math.max(required,Math.ceil(group.getBoundingClientRect().bottom-m.getBoundingClientRect().top)+8);continue}
-    if(i===1&&book.previousElementSibling!==group)group.after(book);
+    if(i===1&&book&&book.previousElementSibling!==group)group.after(book);
     const cards=[...c.querySelectorAll(':scope > a.t27ev')];
     const end=m.getBoundingClientRect().bottom;
     const first=group.getBoundingClientRect();
