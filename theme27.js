@@ -47,7 +47,7 @@ function build0(){
  if(!document.querySelector('.skip27')){const s=document.createElement('a');s.className='skip27';s.href='#main27';s.textContent='Skip to content';document.body.insertBefore(s,document.body.firstChild)}
  const ft=document.querySelector('footer.site-footer');
  if(ft&&!ft.querySelector('.ft27')){const d=document.createElement('div');d.className='ft27';
-  d.innerHTML=(C.foot||[]).map(f=>'<button type="button" '+(f[1][0]==='#'?'data-c="'+f[1].slice(1)+'"':'data-g="'+f[1]+'"')+'>'+f[0]+'</button>').join('')+'<button type="button" data-dir="1">Business Directory</button><button type="button" data-g="privacy">Privacy &amp; Contact</button><a class="all27" href="/s/">All Stories</a><span class="cp">© '+new Date().getFullYear()+' Island News Media Productions LLC</span>';
+  d.innerHTML=(C.foot||[]).map(f=>'<button type="button" '+(f[1][0]==='#'?'data-c="'+f[1].slice(1)+'"':'data-g="'+f[1]+'"')+'>'+f[0]+'</button>').join('')+'<button type="button" data-dir="1">Business Directory</button><button type="button" data-g="privacy">Privacy &amp; Contact</button><a class="all27" href="/s/">All Stories</a><span class="cp">© '+new Date().getFullYear()+' The Guitar Doug Report</span>';
   d.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.dir){R.classList.toggle('dir27');return}if(b.dataset.c){const x=document.getElementById(b.dataset.c);if(x)x.click();return}cur='';mark();try{go(b.dataset.g)}catch(_){}});ft.insertBefore(d,ft.firstChild)}
  if(CL){ban27();hero();dedupe();cal1();labels();rails27();sec27();const nt=document.getElementById('navToggle');if(nt){nt.style.setProperty('display','none','important');const n2=document.getElementById('nav');if(n2){n2.style.setProperty('display','flex','important');n2.style.setProperty('flex-wrap','wrap','important');n2.removeAttribute('hidden');n2.classList.remove('closed','collapsed')}}return}
  ban27();hero();dedupe();cal1();labels();rails27();dress();fonts();sec27()}
@@ -335,9 +335,15 @@ new MutationObserver(add).observe(document.documentElement,{childList:true,subtr
 /* Keep the direct publisher email as a fallback when native dialogs are unavailable. */
 function setupSeattleContact(link){
  if(typeof HTMLDialogElement==='undefined'||typeof HTMLDialogElement.prototype.showModal!=='function')return;
- link.setAttribute('aria-haspopup','dialog');
- link.addEventListener('click',event=>{
-  if(event.defaultPrevented||event.ctrlKey||event.metaKey||event.altKey||event.shiftKey||event.button>0)return;
+ const address=link.getAttribute('href');
+ const trigger=document.createElement('button');
+ trigger.type='button';
+ trigger.className=link.className;
+ trigger.textContent=link.textContent;
+ trigger.style.cursor='pointer';
+ trigger.setAttribute('aria-haspopup','dialog');
+ link.replaceWith(trigger);
+ trigger.addEventListener('click',()=>{
   let box=document.getElementById('seaContact27');
   if(!box){
    box=document.createElement('dialog');
@@ -358,9 +364,8 @@ function setupSeattleContact(link){
     #seaContact27 :focus-visible{outline:3px solid #eebb62;outline-offset:3px}
     #seaContact27 .seaAddress{margin-top:16px;color:#f6e3ba;font:15px/1.4 system-ui,sans-serif;overflow-wrap:anywhere;user-select:all}
    </style><div class="seaPanel"><div class="seaLine"><div id="seaContactTitle" role="heading" aria-level="2">Contact Guitar Doug</div><button type="button" aria-label="Close">×</button></div>
-   <div id="seaContactHint">Choose a topic to open a draft in your email app.</div>
+   <div id="seaContactHint">Choose a topic to open an email draft. Sign in if prompted.</div>
    <div class="seaTopics"></div><div class="seaAddress"></div></div>`;
-   const address=link.getAttribute('href');
    box.querySelector('.seaAddress').textContent=address.slice(7);
    const topics=box.querySelector('.seaTopics');
    for(const label of ['Advertising inquiry','Correction request','Something else']){
@@ -374,14 +379,13 @@ function setupSeattleContact(link){
    document.body.appendChild(box);
   }
   if(!box.open)box.showModal();
-  event.preventDefault();
  });
 }
 
 /* Top navigation uses the local contact label on both Seattle domains. */
 (()=>{const sea=/seattlesinner|guitardougreport/i.test(location.hostname);const home=location.pathname.indexOf('/ghost/')===0?'/ghost/':'/';
 const add=()=>{const bar=document.querySelector('.clsbar.top');if(!bar||bar.querySelector('.nav27x'))return;const w=document.createElement('span');w.className='nav27x';
-let h='<a class="nx" href="'+home+'">← Home</a>';h+='<a class="nx" href="https://islandnewsmedia.com/">Island News Media</a>';h+='<a class="nx nxc" href="mailto:publisher@islandnewsmedia.com">'+(sea?'Contact Guitar Doug':'Contact the Publisher<span class="nxl">: Island News Media</span>')+'</a>';w.innerHTML=h;
+w.innerHTML='<a class="nx" href="'+home+'">← Home</a><a class="nx nxc" href="mailto:webmaster@seattlesinner.com">Contact Guitar Doug</a>';
 if(sea)setupSeattleContact(w.querySelector('.nxc'));
 bar.insertBefore(w,bar.firstChild)};
 new MutationObserver(add).observe(document.documentElement,{childList:true,subtree:true});add()})();
