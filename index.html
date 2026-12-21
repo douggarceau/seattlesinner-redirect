@@ -403,9 +403,8 @@ html:not(#z1):not(#z2):not(#z3):not(#z4) body .lsrow .lspot:not(.t-ad):not(.t-ad
 }
 </style>
 <link rel="stylesheet" href="press.css?v=03d2524b55a1">
-<script src="edition27.js?v=d8d38095d295"></script>
+<script src="edition27.js?v=1221a"></script>
 <script src="press.js?v=d6645e7ab7e9" data-edition="guitardoug" defer></script>
-<script src="sea-tech-rail.js?v=1221m" defer></script>
 <style id="dg-archive-banner">
 /* Front page archive search banner */
 html body a.dg-archive-link{display:flex!important;position:relative;align-items:center;justify-content:space-between;gap:8px 16px;grid-column:1/-1;width:calc(100% - 24px)!important;max-width:1160px!important;margin:10px auto 14px!important;padding:10px clamp(12px,2vw,22px)!important;box-sizing:border-box!important;border:1px solid #6688ae!important;border-radius:12px;background:#13294a!important;color:#f3e9d2!important;text-decoration:none!important;white-space:normal!important;text-transform:none!important;letter-spacing:normal!important;text-align:left!important;min-width:0;flex-shrink:0}
@@ -470,7 +469,7 @@ html body #whatsOn::before{content:"";position:absolute;left:0;right:0;top:0;hei
 #whatsOn .wo-n small,#whatsOn .wo-e{color:#8E9196!important}
 #whatsOn .wo-l{scrollbar-color:#D4ECF555 transparent!important}
 #whatsOn *,.lspot *').forEach(e=>{if(e.closest('.bp,.ep,#flagLine,.logo,svg,.artShow'))return;if(!e.offsetParent)return;if(![...e.childNodes].some(n=>n.nodeType==3&&n.nodeValue.trim()))return;const s=getComputedStyle(e);const bg=bgOf(e);if(!bg)return;const c=P(s.color);if((P(s.color)[3]??1)<.05&&s.webkitTextFillColor&&s.webkitTextFillColor!==s.color)return;const a=L(c),b=L(bg);if((Math.max(a,b)+.05)/(Math.min(a,b)+.05)<3.2){const col=b<.25?'#FFFFFF':'#0D0D0F';e.style.setProperty('color',col,'important');e.style.setProperty('-webkit-text-fill-color',col,'important')}</style>
-<title>The Guitar Doug Report</title><script>window.T27={"a": "#FFFFFF", "k": "Guitar Doug Report", "n": "SEATTLE", "tz": "America/Los_Angeles", "sis": [], "skin": "nautical", "sec": {"now": "#FFFFFF", "news": "#2F8CFF", "music": "#FF8A00", "tech": "#DDE1E6", "calendar": "#B65CFF", "explore": "#FFD400"}, "secFill": {"now": "#FFFFFF", "news": "#1F66D1", "tech": "#5E6B7C", "calendar": "#8A3FD6"}, "kTop": true}</script><script src="theme27.js?v=1221p2"></script>
+<title>The Guitar Doug Report</title><script>window.T27={"a": "#FFFFFF", "k": "Guitar Doug Report", "n": "SEATTLE", "tz": "America/Los_Angeles", "sis": [], "skin": "nautical", "sec": {"now": "#FFFFFF", "news": "#2F8CFF", "music": "#FF8A00", "tech": "#DDE1E6", "calendar": "#B65CFF", "explore": "#FFD400"}, "secFill": {"now": "#FFFFFF", "news": "#1F66D1", "tech": "#5E6B7C", "calendar": "#8A3FD6"}, "kTop": true}</script><script src="theme27.js?v=1221p4"></script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2672,7 +2671,7 @@ document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;
  done=true;try{sessionStorage.setItem(KEY,"1")}catch(_){}
  setTimeout(()=>{const CI=document.querySelector(".cvr .cimg img");if(CI){const q=CI.getBoundingClientRect();if(q.top<0||q.bottom>innerHeight)CI.scrollIntoView({block:"center",behavior:"smooth"})}setTimeout(play,CI?650:0)},350)},true);
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&playing)stop()})})();</script>
-<!-- Site search: search27.js?v=1221n -->
+<!-- Site search: search27.js?v=1221q -->
 <style>
 .lspot a.eadv{position:absolute;inset:0;z-index:5;display:block;width:auto;height:auto;padding:0;gap:0;background:#0D0D0F url(img/ad-eric-maluk.jpg) center/cover no-repeat;border-radius:inherit;opacity:0;pointer-events:none;transition:opacity .6s ease}
 .lspot a.eadv.on{opacity:1;pointer-events:auto}
@@ -2991,7 +2990,7 @@ const cycle=()=>{if(Date.now()>=END){if(ad)ad.classList.remove('on');return}
 setTimeout(cycle,8000);
 })();
 </script>
-<aside id="dirCol" aria-label="Seattle business board"><div class="bulbs"></div><header><button class="dx" type="button" aria-label="Close directory">×</button><h2>Seattle Business Board</h2><p>Businesses A to Z</p><input id="dirQ" type="search" placeholder="Search businesses" aria-label="Search businesses" autocomplete="off"><select id="dirCat" aria-label="Filter by type"></select></header><div id="dirList" role="list"><div class="none">Loading…</div></div><div class="bf">Details from public sources. Confirm hours before you go.</div><div class="bulbs"></div></aside>
+<aside id="dirCol" aria-label="Seattle music directory"><div class="bulbs"></div><header><button class="dx" type="button" aria-label="Close directory">×</button><h2>Seattle Music Directory</h2><p>Venues, studios and shops A to Z</p><input id="dirQ" type="search" placeholder="Search the directory" aria-label="Search the music directory" autocomplete="off"><select id="dirCat" aria-label="Filter by type"></select></header><div id="dirList" role="list"><div class="none">Loading…</div></div><div class="bf">Details from public sources. Confirm hours before you go.</div><div class="bulbs"></div></aside>
 <script id="dirJs">(()=>{
 const col=document.getElementById('dirCol'),list=document.getElementById('dirList'),q=document.getElementById('dirQ'),sel=document.getElementById('dirCat');
 if(!col||!list)return;
@@ -3029,12 +3028,12 @@ function draw(){
  const az=x=>F(x.n).replace(/^the /,'');L.sort((a,b)=>az(a).localeCompare(az(b),'en',{numeric:true}));
  if(w.length){const inName=x=>w.every(y=>F(x.n).includes(y))?0:1;L.sort((a,b)=>inName(a)-inName(b))}
  const all=t.length>1&&window.SEARCH27?'<button type="button" data-sr-all="'+E(t)+'">Search the whole site for “'+E(t)+'”</button>':'';
- list.innerHTML=(w.length||c!=='all'?'<div class="dsay" role="status">'+(L.length?L.length+(L.length===1?' business':' businesses'):'No businesses match')+all+'</div>':'')+L.map(row).join('');
+ list.innerHTML=(w.length||c!=='all'?'<div class="dsay" role="status">'+(L.length?L.length+(L.length===1?' match':' matches'):'Nothing matches')+all+'</div>':'')+L.map(row).join('');
  list.scrollTop=0;
 }
 fetch('data/directory.json?'+Math.floor(Date.now()/6e5),{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{
  if(!d||!d.items)throw 0;D=d;
- sel.innerHTML='<option value="all">All businesses ('+businessCards(d.items).length+')</option>'+d.cats.map(c=>'<option value="'+E(c)+'">'+E(c)+' ('+businessCards(d.items.filter(x=>x.c===c)).length+')</option>').join('');
+ sel.innerHTML='<option value="all">Everything ('+businessCards(d.items).length+')</option>'+d.cats.map(c=>'<option value="'+E(c)+'">'+E(c)+' ('+businessCards(d.items.filter(x=>x.c===c)).length+')</option>').join('');
  sel.value='all';draw();
 }).catch(()=>{list.innerHTML='<div class="none">Directory unavailable. Please try again later.</div>'});
 q.addEventListener('input',draw);sel.addEventListener('change',draw);
@@ -3365,13 +3364,13 @@ new MutationObserver(fill).observe(document.documentElement,{childList:true,subt
 <link rel="stylesheet" href="/bands27.css?v=1221f">
 <script src="/bands27.js?v=1221n" defer></script>
 <link rel="stylesheet" href="/desk27.css?v=1221a">
-<script src="/desk27.js?v=1221n" defer></script>
+<script src="/desk27.js?v=1221p" defer></script>
 <link rel="stylesheet" href="/player27.css?v=1221b">
 <script src="/player27.js?v=1221n" defer></script>
-<link rel="stylesheet" href="/page1.css?v=1221b">
-<script src="/page1.js?v=1221a" defer></script>
+<link rel="stylesheet" href="/page1.css?v=1221c">
+<script src="/page1.js?v=1221c" defer></script>
 <link rel="stylesheet" href="/search27.css?v=1221a">
-<script src="/search27.js?v=1221n" defer></script>
+<script src="/search27.js?v=1221q" defer></script>
 <script src="/reader27.js?v=1217" defer></script>
 <script src="/imx.js?v=275d4ae670a5" defer></script><style id="tiles-uniform">/* Side link boxes are one size on every site: short rectangles that fit the logos (owner's rule, Dec 14, 2026) */
 @layer tilefit{
@@ -4210,7 +4209,7 @@ if(!n.dataset.seaOrder){
  n.prepend.apply(n,first.filter(Boolean));n.dataset.seaOrder='1';
 }
 return true}
-function front(){var n=document.getElementById('nav');if(!n)return;var v='';try{v=STATE.view}catch(e){}[['now','Music','front'],['explore','Visit Seattle','visit'],['crime','Crime Watch','crime'],['politics','Politics','politics'],['bands','Bands','bands']].forEach(function(x){var b=n.querySelector('.nb27[data-k="'+x[0]+'"]');if(!b)return;if(b.textContent!==x[1])b.textContent=x[1];if(v===x[2])b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});var pq=v==='politics'?'.pol27nav':v==='bands'?'.bn27nav':'';if(pq)n.querySelectorAll('.nb27[aria-current]:not('+pq+')').forEach(function(x){x.removeAttribute('aria-current')})}
+function front(){var n=document.getElementById('nav');if(!n)return;var v='';try{v=STATE.view}catch(e){}[['now','Music','front'],['explore','Visit Seattle','visit'],['crime','Crime Watch','crime'],['politics','Politics','politics'],['bands','Bands','bands'],['calendar','Other Events','cal']].forEach(function(x){var b=n.querySelector('.nb27[data-k="'+x[0]+'"]');if(!b)return;if(b.textContent!==x[1])b.textContent=x[1];if(v===x[2])b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});var pq=v==='politics'?'.pol27nav':v==='bands'?'.bn27nav':'';if(pq)n.querySelectorAll('.nb27[aria-current]:not('+pq+')').forEach(function(x){x.removeAttribute('aria-current')})}
 dock();var t=0,iv=setInterval(function(){if(addAll()||++t>80)clearInterval(iv)},100);setInterval(front,300);document.addEventListener('DOMContentLoaded',addAll);addEventListener('load',addAll)})();</script>
 <script id="seaNewsMusic">/* Owner, Dec 21, 2026: "change all news to seattle music news only". Story lists show Seattle-area music stories only, newest first. Touring-only national items (slugs "nat-") stay out; a music story filed under another topic carries "music": true. Nothing is deleted. */
 (function(){function wrap(){if(!window.T27S||window.T27S.__music)return false;var f=function(s){return !!s&&(s.topic==='music'||s.music===true)&&!/^nat-/.test(s.slug)};f.__music=1;window.T27S=f;return true}

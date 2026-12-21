@@ -55,7 +55,7 @@ function build0(){
  if(!document.querySelector('.skip27')){const s=document.createElement('a');s.className='skip27';s.href='#main27';s.textContent='Skip to content';document.body.insertBefore(s,document.body.firstChild)}
  const ft=document.querySelector('footer.site-footer');
  if(ft&&!ft.querySelector('.ft27')){const d=document.createElement('div');d.className='ft27';
-  d.innerHTML=(C.foot||[]).map(f=>'<button type="button" '+(f[1][0]==='#'?'data-c="'+f[1].slice(1)+'"':'data-g="'+f[1]+'"')+'>'+f[0]+'</button>').join('')+'<button type="button" data-dir="1">Business Directory</button><button type="button" data-g="privacy">Privacy &amp; Contact</button><a class="all27" href="/s/">All Stories</a><span class="cp">© '+new Date().getFullYear()+' '+(ED.publisher||C.title||C.n||'')+'</span>';
+  d.innerHTML=(C.foot||[]).map(f=>'<button type="button" '+(f[1][0]==='#'?'data-c="'+f[1].slice(1)+'"':'data-g="'+f[1]+'"')+'>'+f[0]+'</button>').join('')+'<button type="button" data-dir="1">'+(window.MUSIC27?'Music Directory':'Business Directory')+'</button><button type="button" data-g="privacy">Privacy &amp; Contact</button><a class="all27" href="/s/">All Stories</a><span class="cp">© '+new Date().getFullYear()+' '+(ED.publisher||C.title||C.n||'')+'</span>';
   d.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.dir){R.classList.toggle('dir27');return}if(b.dataset.c){const x=document.getElementById(b.dataset.c);if(x)x.click();return}cur='';mark();try{go(b.dataset.g)}catch(_){}});ft.insertBefore(d,ft.firstChild)}
  if(CL){ban27();hero();dedupe();cal1();labels();rails27();sec27();const nt=document.getElementById('navToggle');if(nt){nt.style.setProperty('display','none','important');const n2=document.getElementById('nav');if(n2){n2.style.setProperty('display','flex','important');n2.style.setProperty('flex-wrap','wrap','important');n2.removeAttribute('hidden');n2.classList.remove('closed','collapsed')}}return}
  ban27();hero();dedupe();cal1();labels();rails27();dress();fonts();sec27()}
@@ -192,7 +192,7 @@ function music27(){let v='';try{v=STATE.view}catch(_){}const K=cur==='Music'?'mu
  const E=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  let ALL,ar,AR,gcount;
  function refreshEvents(){
-   ALL=dedupeEvents(MU?U.filter(e=>e&&e.date>=td&&e.artists&&gname(e.genre)&&!/\b(bingo|trivia|karaoke|yoga|paint|craft|story ?time|workshop|class)\b/i.test(e.artists)&&!/^(support|worship|sports|family|community|recreation|volunteer|civic|drag)$/i.test(e.genre||'')):U.filter(e=>e&&e.date>=td&&e.artists&&!NO.test(e.genre||'')&&!NOT.test(e.artists)));
+   ALL=dedupeEvents(MU?U.filter(e=>e&&e.date>=td&&e.artists&&gname(e.genre)&&!/\b(bingo|trivia|karaoke|yoga|paint|craft|story ?time|workshop|class)\b/i.test(e.artists)&&!/^(support|worship|sports|family|community|recreation|volunteer|civic|drag)$/i.test(e.genre||'')):U.filter(e=>e&&e.date>=td&&e.artists&&!NO.test(e.genre||'')&&!NOT.test(e.artists)&&!(window.MUSIC27&&MUSIC27(e))));
    ALL.forEach(e=>{if(/^(paid|tba|tbd|varies|see site|n\/a)$/i.test(String(e.price||'').trim()))e.price=''});
    ar=e=>area27(e.hood||e.venue);if(new Set(ALL.map(ar)).size<3)ar=e=>String(e.venue||'').split(' / ')[0];const areas={};ALL.forEach(e=>{const a=ar(e);if(a)areas[a]=(areas[a]||0)+1});
    AR=Object.keys(areas).sort((x,y)=>(/^Nearby/.test(x)-/^Nearby/.test(y))||areas[y]-areas[x]);
@@ -203,7 +203,7 @@ function music27(){let v='';try{v=STATE.view}catch(_){}const K=cur==='Music'?'mu
  const GLoptions=()=>GL.map(n=>gcount[n]?'<option value="'+E(n)+'"'+(M27.g===n?' selected':'')+'>'+E(n)+' ('+gcount[n]+')</option>':'').join('');
  let L=[];try{L=STORIES.filter(s=>!MU||s.topic==='music'||/^nat-.*(tour|album|music)/.test(s.slug)).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')))}catch(_){}
  const tOpt=[['tonight',MU?'Tonight':'Today'],['tomorrow','Tomorrow'],['weekend','This weekend'],['week','Next 7 days'],['all','All upcoming']];
- host.innerHTML='<section id="music27" data-m27="'+K+'" aria-labelledby="m27h"><h1 id="m27h" style="font-size:clamp(34px,4vw,48px)!important">'+(MU?'Music':'Calendar')+'</h1>'+
+ host.innerHTML='<section id="music27" data-m27="'+K+'" aria-labelledby="m27h"><h1 id="m27h" style="font-size:clamp(34px,4vw,48px)!important">'+(MU?'Music':window.MUSIC27?'Other Events':'Calendar')+'</h1>'+
   '<div class="ctl27" role="group" aria-label="Filter '+W1+'s">'+
   '<div class="dt27" role="group" aria-label="Date">'+tOpt.map(([k,t])=>'<button type="button" data-d="'+k+'" aria-pressed="'+(M27.d===k)+'">'+t+'</button>').join('')+'</div>'+
   '<div class="sel27"><label>Where<select data-k="a"><option value="">Everywhere</option>'+ARoptions()+'</select></label>'+
@@ -213,7 +213,7 @@ function music27(){let v='';try{v=STATE.view}catch(_){}const K=cur==='Music'?'mu
   (MU&&L.length?'<section class="cov27" aria-labelledby="cov27h"><h2 id="cov27h" class="lh">Latest music coverage</h2>'+L.slice(0,6).map(s=>'<a class="row27" href="?story='+encodeURIComponent(s.slug)+'" data-story="'+E(s.slug)+'"><h3 style="font-size:20px!important">'+E(s.title)+'</h3>'+(s.dek?'<p>'+E(s.dek)+'</p>':'')+'</a>').join('')+'</section>':'')+
   '<p class="note27">Listings come from organizers’ public pages and are updated daily. Times and prices can change, so check with the venue before you go.</p></section>';
  const ctl=host.querySelector('.ctl27');
- const shortcuts=[];
+ const shortcuts=[];if(!MU&&window.MUSIC27)shortcuts.push(['/','Seattle Music Calendar']);
  if(!MU && document.querySelector('a[href="/major-events/"]'))shortcuts.push(['/major-events/','Major Events & Tickets']);
  if(MU && document.getElementById('music-links'))shortcuts.push(['/#music-links','Seattle music directory']);
  if(shortcuts.length){
@@ -513,7 +513,7 @@ addEventListener('popstate',()=>{const was=inRead,s=lastRead;if(!was||!s)return;
  [450,900,1600,2600].forEach(t=>setTimeout(put,t))})})();
 
 /* Business Directory: a small link in the top strip that opens the directory */
-(()=>{const add=()=>{const bar=document.querySelector('.clsbar.top');if(!bar||bar.querySelector('.biz27'))return;const a=document.createElement('a');a.className='biz27';a.href='#';a.textContent='Business Directory';a.addEventListener('click',e=>{e.preventDefault();const d=document.querySelector('button[data-dir]')||document.getElementById('dirNb');if(d)d.click()});const u=bar.querySelector('.upd27');bar.insertBefore(a,u||null)};
+(()=>{const add=()=>{const bar=document.querySelector('.clsbar.top');if(!bar||bar.querySelector('.biz27'))return;const a=document.createElement('a');a.className='biz27';a.href='#';a.textContent=window.MUSIC27?'Music Directory':'Business Directory';a.addEventListener('click',e=>{e.preventDefault();const d=document.querySelector('button[data-dir]')||document.getElementById('dirNb');if(d)d.click()});const u=bar.querySelector('.upd27');bar.insertBefore(a,u||null)};
 new MutationObserver(add).observe(document.documentElement,{childList:true,subtree:true});add()})();
 
 /* Keep the direct publisher email as a fallback when native dialogs are unavailable. */
