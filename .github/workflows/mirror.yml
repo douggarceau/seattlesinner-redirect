@@ -1,10 +1,10 @@
 name: Mirror theguitardougreport.com
-# seattlesinner.com is a duplicate of theguitardougreport.com. Every 15 minutes this
+# seattlesinner.com is a duplicate of theguitardougreport.com. Every 5 minutes this
 # copies the whole site from douggarceau/seattlesinner, byte for byte, and commits it
 # here so GitHub Pages republishes it. Only CNAME differs (this repo's own domain).
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch:
   push:
     branches: [main]

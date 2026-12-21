@@ -3,7 +3,7 @@
 seattlesinner.com serves the same site as theguitardougreport.com. The site lives in
 the `seattlesinner` repository under this same account; this repo is only a copy.
 
-Every 15 minutes (and on demand from the Actions tab), `.github/workflows/mirror.yml` copies
+Every 5 minutes (and on demand from the Actions tab), `.github/workflows/mirror.yml` copies
 that repo here unchanged and commits it, and GitHub Pages republishes. Only `CNAME`
 (`seattlesinner.com`) and this repo's own notes and workflow differ.
 
