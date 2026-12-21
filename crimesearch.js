@@ -1,8 +1,7 @@
 /* Seattle Crime Database (owner, Dec 21, 2026: "make various ways to search all this by categories", "make it a huge
    crime database"). One search over everything on the crime page and nine City of Seattle files, more than 15 million
    records. Loaded only when a reader opens it. The reader's browser asks the city directly: no scheduled job, no data file.
-   Never shown, though some city files carry them: anyone's race, gender, age, birth date or ID number, medical and
-   suicide calls, the narrative text of police shootings, and exact addresses (blocks only).
+   Never shown, though some city files carry them: anyone's race, gender, age, birth date or ID number, the narrative text of police shootings, and exact addresses (blocks only).
    The city left neighborhoods off crime reports before 2017, so those years are matched here by map location (strips).
    Known gaps are stated on the page: over a third of the reports before 2017 have no location, shootings are marked from
    2012, 911 call records and stops carry only a police beat. */
@@ -48,7 +47,7 @@ const G=[
  ['suspicious','Suspicious people and vehicles',{live:['Suspicious person or vehicle'],text:/suspicious/i}],
  ['prostitution','Prostitution and trafficking',{live:['Lewd conduct'],desc:['Prostitution','Assisting or Promoting Prostitution','Purchasing Prostitution','Human Trafficking, Commercial Sex Acts','Human Trafficking, Involuntary Servitude'],text:/prostitut\w*|(sex|human) trafficking/i}],
  ['alarms','Alarms',{live:['Burglar alarm','Panic alarm'],text:/\balarms?\b/i}],
- ['misc','Other reports',{live:['Safety hazard','Road blocked','Traffic signal out','Harbor patrol call'],desc:['All Other Offenses','Not Reportable to NIBRS','Family Offenses, Nonviolent','Pornography/Obscene Material','Peeping Tom','Incest','Betting/Wagering','Bribery','Justifiable Homicide']}]]],
+ ['misc','Other reports',{live:['Safety hazard','Road blocked','Traffic signal out','Harbor patrol call'],desc:['All Other Offenses','Not Reportable to NIBRS','Family Offenses, Nonviolent','Pornography/Obscene Material','Peeping Tom','Incest','Betting/Wagering','Bribery','Justifiable Homicide','Animal Cruelty','Runaway']}]]],
 ['fire','Fires, crashes and rescues',[
  ['fires','Fires',{fire:/fire|burning/i,text:/(house|building|apartment|car|vehicle|brush|warehouse) fires?|\bblazes?\b/i,say:/(house|building|apartment|car|vehicle|brush|trash) fires?|\bfires?\b|\bblazes?\b|illegal burning/i}],
  ['crashes','Car crashes',{live:['Car crash'],fire:/crash/i,text:/\bcrash(es|ed)?\b|collisions?/i}],
@@ -127,7 +126,7 @@ const FIND={Sustained:'Sustained: the office found a violation','Not Sustained U
 /* the city files. k matches SRC. where returns '' when a choice cannot apply to that file, and the file is then left out */
 const FILES=[
 {k:'reports',id:'tazs-3rd5',d:'offense_date',key:'report_number',page:60,cols:'report_number, offense_date, report_date_time, nibrs_offense_code_description, shooting_type_group, block_address, neighborhood, precinct, beat, latitude, longitude',
- where(p){const L=subs(p.type),w=["offense_date>='2008-01-01T00:00:00'","nibrs_offense_code_description not in('Animal Cruelty','Runaway','-')"];if(L){const d=L.flatMap(s=>s.desc||[]),c=[d.length&&`nibrs_offense_code_description ${IN(d)}`,L.some(s=>s.shoot)&&"shooting_type_group!='-'"].filter(Boolean);if(!c.length)return'';w.push('('+c.join(' OR ')+')')}
+ where(p){const L=subs(p.type),w=["offense_date>='2008-01-01T00:00:00'","nibrs_offense_code_description!='-'"];if(L){const d=L.flatMap(s=>s.desc||[]),c=[d.length&&`nibrs_offense_code_description ${IN(d)}`,L.some(s=>s.shoot)&&"shooting_type_group!='-'"].filter(Boolean);if(!c.length)return'';w.push('('+c.join(' OR ')+')')}
   if(p.hood){const h=hoodSQL(p);if(!h)return'';w.push(h)}if(p.pct)w.push(`precinct=${qt(p.pct)}`);return AND(w.concat(blockWords(p,'block_address',['neighborhood','nibrs_offense_code_description'])),this.d,p)},
  rows(R){const o=by(R,'report_number',r=>({id:'r'+r.report_number,s:r.offense_date.slice(0,19),src:'Police crime report',names:[],v:false,...placed(r),d:[['Reported',full(r.report_date_time||r.offense_date)],['Police area',areaOf(r.precinct,r.beat)],['Police report number',r.report_number]]}));
   const m=new Map(o.map(x=>[x.id,x]));R.forEach(r=>{const x=m.get('r'+r.report_number);[SHOT[r.shooting_type_group]||'',PLAIN[r.nibrs_offense_code_description]||r.nibrs_offense_code_description].forEach(n=>{if(n&&!x.names.includes(n))x.names.push(n)});x.v=x.v||violent(r.nibrs_offense_code_description)||!!SHOT[r.shooting_type_group];x.pct=precinctOf(r.precinct);x.no=r.report_number});
@@ -148,7 +147,7 @@ const FILES=[
  where(p){if(!only(p,'force')||p.words.length)return'';const w=["incident_type!='Level 3 - OIS'"];if(p.hood){const b=beatsOf(p.hood);if(!b.length)return'';w.push('beat '+IN(b))}if(p.pct)w.push(`precinct=${qt(p.pct)}`);return AND(w,this.d,p)},
  rows:R=>by(R,'incident_num',r=>{const n=(/Level (\d)/.exec(r.incident_type)||[])[1]||'';return{id:'u'+r.incident_num,s:r.occured_date_time.slice(0,19),src:'Use of force',title:'Police use of force'+(n?', level '+n:''),place:beatPlace(r.beat)==='Beat not listed'?'Location not listed':beatPlace(r.beat),hood:'',pct:precinctOf(r.precinct),no:r.incident_num,d:[['What the level means',{1:'Level 1 is the least serious of three.',2:'Level 2 is the middle of three.',3:'Level 3 is the most serious of three.'}[n]||''],['Police area',areaOf(r.precinct,r.beat)]]}})},
 {k:'stops',id:'28ny-9ts8',d:'occurred_date',key:'terry_stop_id',page:60,cols:'terry_stop_id, occurred_date, stop_resolution, final_call_type, frisk_flag, arrest_flag, precinct, beat',
- where(p){if(!only(p,'stops')||p.words.length)return'';const w=["occurred_date>='2015-01-01T00:00:00'","final_call_type not like '%SUICIDE%'","final_call_type not like '%CRISIS%'","final_call_type not like '%WELFARE%'"];if(p.hood){const b=beatsOf(p.hood);if(!b.length)return'';w.push('beat '+IN(b))}if(p.pct)w.push(`precinct=${qt(p.pct)}`);return AND(w,this.d,p)},
+ where(p){if(!only(p,'stops')||p.words.length)return'';const w=["occurred_date>='2015-01-01T00:00:00'"];if(p.hood){const b=beatsOf(p.hood);if(!b.length)return'';w.push('beat '+IN(b))}if(p.pct)w.push(`precinct=${qt(p.pct)}`);return AND(w,this.d,p)},
  rows:R=>by(R,'terry_stop_id',r=>{const k=A.plain(r.final_call_type);return{id:'p'+r.terry_stop_id,s:r.occurred_date.slice(0,19),src:'Police stop',title:'Police stop',place:beatPlace(r.beat),hood:'',pct:precinctOf(r.precinct),d:[['About',k?k[0]:''],['How it ended',{'Field Contact':'Officer talked with the person, no report','Offense Report':'Offense report written','Arrest':'Arrest','Referred for Prosecution':'Sent to prosecutors','Citation / Infraction':'Citation'}[r.stop_resolution]||r.stop_resolution],['Person was frisked',r.frisk_flag==='Y'?'Yes':r.frisk_flag==='N'?'No':''],['Police area',areaOf(r.precinct,r.beat)]]}})},
 {k:'opa',id:'hyay-5x7b',d:'received_date',key:'file_number',page:60,dayOnly:1,cols:'file_number, received_date, allegation, disposition, finding, incident_type, incident_precinct',
  where(p){if(!only(p,'opa')||p.hood||/^h/.test(p.day))return'';const w=["received_date>='2014-01-01T00:00:00'","allegation!='-'"];if(p.pct)w.push(`incident_precinct=${qt(p.pct)}`);return AND(w.concat(p.words.filter(x=>x.length>2).map(x=>like('allegation',x)),p.words.some(x=>x.length<3)?["1=0"]:[]),this.d,p)},
@@ -251,7 +250,7 @@ function mount(host){if(el)return;el=host;
  <div class="cs-dates" hidden><label>From<input type="date" data-cs-f="from" min="2003-01-01"></label><label>To<input type="date" data-cs-f="to" min="2003-01-01"></label></div>
  <div class="cs-facets"></div>
  <p class="cs-kinds"><b>What is in it</b>${B('src',SRC.slice(1))}</p>
- <p class="cs-miss"><b>What is not in it</b> Names of victims and callers, medical calls, and the location of sexual assaults, which police withhold.</p>
+ <p class="cs-miss"><b>What is not in it</b> Names of victims and callers, and the location of sexual assaults, which police withhold.</p>
  ${G.map(g=>`<p>${B('type',[['g-'+g[0],g[1]]],1)}${B('type',g[2])}</p>`).join('')}</details>
  <p class="lc-src">City of Seattle files: ${[['Crime reports','tazs-3rd5'],['Police 911 calls','33kz-ixgy'],['Arrests','9bjs-7a7w'],['Fire 911 calls','kzjm-xkqj'],['Graffiti','jucr-xeky'],['Police shootings','mg5r-efcm'],['Use of force','ppi5-g2bj'],['Complaints against police','hyay-5x7b'],['Police stops','28ny-9ts8']].map(x=>`<a href="https://data.seattle.gov/d/${x[1]}" target="_blank" rel="noopener">${x[0]}</a>`).join(', ')}. The city adds new records after they are approved, usually within a few days. A report, an arrest or a complaint is not proof of a crime.</p>`;
   let t=0;host.addEventListener('input',e=>{const k=e.target.dataset.csF;if(k!=='q')return;clearTimeout(t);t=setTimeout(()=>{S.q=e.target.value.trim();run()},450)});
